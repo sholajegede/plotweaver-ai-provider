@@ -1,0 +1,90 @@
+{
+  "name": "plotweaver-ai-provider",
+  "version": "0.1.0",
+  "description": "Plotweaver provider for the Vercel AI SDK: speech and transcription, batch and streaming, in Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages",
+  "license": "Apache-2.0",
+  "author": "Shola Jegede",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sholajegede/plotweaver-ai-provider.git"
+  },
+  "homepage": "https://github.com/sholajegede/plotweaver-ai-provider#readme",
+  "bugs": "https://github.com/sholajegede/plotweaver-ai-provider/issues",
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "provider",
+    "speech",
+    "transcription",
+    "text-to-speech",
+    "speech-to-text",
+    "african-languages",
+    "yoruba",
+    "hausa",
+    "igbo",
+    "pidgin",
+    "plotweaver"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "smoke": "tsx examples/smoke-test.ts",
+    "voice-note": "tsx examples/voice-note-reply.ts",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "^4.0.40",
+    "@ai-sdk/provider-utils": "^5.0.92",
+    "ws": "^8.23.2"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@ai-sdk/openai": "^4.0.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "ai": "^7.1.5",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
